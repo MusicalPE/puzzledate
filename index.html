@@ -52,6 +52,7 @@
   .mins input{width:64px;text-align:center}
   .qrbox{background:var(--card);border-radius:14px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:10px}
   .qrbox canvas{width:220px;height:220px;image-rendering:pixelated}
+  .qrinfo{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}
   .qrsum{font-size:14px;color:var(--sub);text-align:center;line-height:1.5}
   .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
   .url{font-size:12px;color:var(--sub);word-break:break-all;text-align:center}
@@ -62,13 +63,38 @@
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--frame);color:#fff;
     padding:10px 16px;border-radius:20px;font-size:14px;z-index:200;opacity:0;transition:opacity .2s;pointer-events:none}
   .toast.show{opacity:1}
+  @media (min-width:900px){
+    #teacher{max-width:1280px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(380px,1fr);column-gap:32px;padding:18px 28px 16px;align-items:start}
+    #teacher h2{margin:16px 0 8px}
+    #teacher .boards{grid-template-columns:repeat(3,minmax(0,1fr))}
+    #teacher .opt{padding:7px 0}
+    #teacher .mins{margin-top:4px}
+    #teacher .bcard{padding:9px;gap:6px}
+    #teacher .qrbox canvas{width:150px!important;height:150px!important}
+    #teacher .url{display:none}
+    #teacher .t-sub{margin-bottom:0}
+    #teacher .qrbox{flex-direction:row;align-items:center;gap:16px;padding:14px}
+    #teacher .qrbox canvas{flex:none}
+    #teacher .qrinfo{align-items:stretch;flex:1}
+    #teacher .qrinfo .row{justify-content:flex-start}
+    #teacher .url{text-align:left}
+    #teacher .foot{margin-top:12px}
+  }
+  @media (min-width:900px) and (max-height:660px){
+    #teacher{padding-top:10px}
+    #teacher h2{margin:10px 0 6px}
+    #teacher .foot{display:none}
+  }
 </style>
 <div class="wrap" id="teacher">
+ <div class="t-left">
   <div class="t-head"><h1>날짜 퍼즐 달력</h1><span style="font-size:13px;color:var(--sub)">교사 설정</span></div>
   <div class="t-sub">설정을 고르면 아래에 QR이 만들어져요. 학생은 QR을 찍어 이 설정대로 퍼즐을 풉니다. 고른 설정은 이 기기의 브라우저에 기억돼요.</div>
 
   <h2>단계와 판 모양</h2>
   <div class="boards" id="boardList"></div>
+ </div>
+ <div class="t-right">
 
   <h2>도움 설정</h2>
   <div class="opts">
@@ -86,6 +112,7 @@
   <h2>학생에게 나눠 주기</h2>
   <div class="qrbox">
     <canvas id="qrCanvas" width="220" height="220"></canvas>
+    <div class="qrinfo">
     <div class="qrsum" id="qrSum"></div>
     <div class="row">
       <button id="bBig" class="primary">QR 크게 보기</button>
@@ -94,8 +121,10 @@
     </div>
     <button id="bTry">이 설정으로 직접 해 보기</button>
     <div class="url" id="urlTxt"></div>
+    </div>
   </div>
   <div class="foot">만든 사람 음악적체육인</div>
+ </div>
 </div>
 
 <div class="big hidden" id="bigQR">
@@ -129,13 +158,28 @@
   .ghost{position:fixed;pointer-events:none;z-index:50;opacity:.92;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
   .msg{min-height:22px;text-align:center;font-size:14px;color:var(--sub);margin:8px 0}
   .msg.ok{color:var(--ok);font-weight:700;font-size:16px}.msg.warn{color:var(--week)}
-  .count{font-size:13px;color:var(--sub);text-align:center;margin-top:6px}
+  .count{font-size:13px;color:var(--sub);text-align:center;margin-top:6px;min-height:18px}
   .donebar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:4px 0 6px}
   #btnBackSet{min-height:34px;padding:4px 10px;font-size:14px}
   .help{font-size:13px;color:var(--sub);line-height:1.6;margin-top:14px}
   .help summary{cursor:pointer;color:var(--ink)}
+  @media (min-width:900px){
+    #player{max-width:1280px;padding:14px 28px 10px;display:grid;grid-template-columns:auto minmax(340px,1fr);
+      grid-template-areas:"top top" "left right";column-gap:32px;align-items:start}
+    .p-top{grid-area:top;display:flex;flex-wrap:wrap;align-items:center;column-gap:18px;margin-bottom:10px}
+    .p-top .p-head{flex:1 1 100%}
+    .p-top .datebar,.p-top .goal{margin:0}
+    .p-left{grid-area:left}
+    .p-right{grid-area:right;display:flex;flex-direction:column}
+    .p-right .msg{text-align:left;margin:4px 0 8px}
+    .p-right .donebar,.p-right .tools{justify-content:flex-start}
+    .p-right .tools{margin:0 0 12px}
+    .p-right .count{text-align:left}
+    .p-right .help{margin-top:8px}
+  }
 </style>
 <div class="wrap hidden" id="player">
+ <div class="p-top">
   <div class="p-head">
     <div class="p-title"><button id="btnBackSet" class="hidden" aria-label="설정으로 돌아가기">&larr; 설정</button><h1>날짜 퍼즐 달력</h1><span class="lv" id="pLv"></span></div>
     <div class="timer" id="timer">00:00</div>
@@ -147,7 +191,9 @@
     <button id="btnToday">오늘</button>
   </div>
   <div class="goal" id="goal"></div>
-  <div class="frame"><div id="stage"></div></div>
+ </div>
+ <div class="p-left"><div class="frame"><div id="stage"></div></div></div>
+ <div class="p-right">
   <div class="msg" id="msg"></div>
   <div class="donebar hidden" id="donebar"><button id="btnAgain" class="primary">다시 풀기</button><button id="btnOtherDate" class="hidden">다른 날짜 풀기</button><button id="btnToSet" class="hidden">설정으로 돌아가기</button></div>
   <div class="tools">
@@ -164,6 +210,7 @@
     <summary>하는 방법</summary>
     <span id="helpTxt"></span>
   </details>
+ </div>
 </div>
 
 <script>
@@ -411,14 +458,34 @@ var P = (function(){
   function targetText(){ return (hasM?target.m+'월 ':'')+target.d+'일'+(hasW?' '+WEEK[target.w]+'요일':''); }
   function onTarget(){
     document.getElementById('goal').innerHTML='오늘의 목표: <b>'+targetText()+'</b>만 남기기';
-    timer.done=false; resetTimer(); showDone(false); layoutSize(); renderCells(); renderPieces(); countSolutions();
+    timer.done=false; resetTimer(); showDone(false); layoutSize(); renderCells(); renderPieces(); fitScreen(); countSolutions();
     say('조각을 끌어다 판에 놓으세요. 노란 칸만 남기면 완성!');
   }
   // ----- 크기·그리기 -----
+  var WIDE=window.matchMedia('(min-width:900px)');
   function layoutSize(){
-    var w=Math.min(document.getElementById('player').clientWidth,540)-28-20;
-    CS=Math.max(34,Math.min(60,Math.floor(w/geo.C))); TCS=Math.max(14,Math.floor(CS*0.42));
+    if (WIDE.matches){
+      var pw=document.getElementById('player').clientWidth-56, leftW=pw-340-32-20;
+      var top=document.querySelector('.p-left').getBoundingClientRect().top+window.scrollY;
+      var availH=window.innerHeight-top-20-14;
+      CS=Math.max(28,Math.min(96,Math.floor(Math.min(leftW/geo.C, availH/geo.R))));
+      TCS=Math.max(12,Math.floor(CS*0.55));
+    } else {
+      var w=Math.min(document.getElementById('player').clientWidth,540)-28-20;
+      CS=Math.max(34,Math.min(60,Math.floor(w/geo.C))); TCS=Math.max(14,Math.floor(CS*0.42));
+    }
     stage.style.width=(CS*geo.C)+'px'; stage.style.height=(CS*geo.R)+'px';
+  }
+  // PC 화면: 아래로 스크롤이 생기지 않게 조각함과 판을 줄이기
+  function fitScreen(){
+    if (!WIDE.matches) return;
+    var guard=0;
+    function over(){ return document.documentElement.scrollHeight > window.innerHeight+1; }
+    while (over() && guard++<40){
+      if (TCS>12) TCS--; else if (CS>28){ CS-=2; stage.style.width=(CS*geo.C)+'px'; stage.style.height=(CS*geo.R)+'px'; renderCells(); }
+      else break;
+      renderPieces();
+    }
   }
   function pieceEl(cells,size,color){
     var el=document.createElement('div'); el.className='piece'; var h=0,w=0;
@@ -562,7 +629,7 @@ var P = (function(){
     document.getElementById('btnBackSet').onclick=toSettings; document.getElementById('btnToSet').onclick=toSettings;
     document.getElementById('btnHint').onclick=hint;
     document.getElementById('btnSolve').onclick=showAnswer;
-    window.addEventListener('resize',function(){ if(!board||document.getElementById('player').classList.contains('hidden'))return; layoutSize(); renderCells(); renderPieces(); });
+    var rz=null; window.addEventListener('resize',function(){ if(!board||document.getElementById('player').classList.contains('hidden'))return; clearTimeout(rz); rz=setTimeout(function(){ layoutSize(); renderCells(); renderPieces(); fitScreen(); },120); });
   }
   return {init:init, setup:setup, _state:function(){return state;}, _apply:function(n){var r=solveNow(false);state.forEach(function(s){s.at=null;});r.sols[0].slice(0,n).forEach(apply);renderPieces();}, _check:check, _msg:function(){return msgEl.textContent;}};
 })();
